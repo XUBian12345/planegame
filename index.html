@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>星穹突击</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="星穹突击游戏">
+    <canvas id="gameCanvas" aria-label="游戏画面"></canvas>
+
+    <section id="startScreen" class="screen screen--active">
+      <div class="brand">
+        <span class="brand__kicker">NEON SKY RAID</span>
+        <h1>星穹突击</h1>
+        <p>穿越霓虹星域，击破敌机波次，挑战不断升级的核心母舰。</p>
+      </div>
+
+      <div class="stat-strip" aria-label="游戏特性">
+        <div>
+          <span>模式</span>
+          <strong>无尽街机</strong>
+        </div>
+        <div>
+          <span>操控</span>
+          <strong>键鼠 / 触控</strong>
+        </div>
+        <div>
+          <span>纪录</span>
+          <strong id="menuBest">0</strong>
+        </div>
+      </div>
+
+      <button id="startButton" class="primary-action" type="button">开始作战</button>
+      <p class="hint">WASD / 方向键移动，自动基础开火；按住空格或拖动飞机可进入高速开火，P 暂停。</p>
+    </section>
+
+    <section id="pauseScreen" class="screen screen--compact" aria-hidden="true">
+      <div class="glass-panel">
+        <span class="brand__kicker">PAUSED</span>
+        <h2>战斗暂停</h2>
+        <button id="resumeButton" class="primary-action" type="button">继续作战</button>
+        <button id="restartFromPauseButton" class="secondary-action" type="button">重新开始</button>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen screen--compact" aria-hidden="true">
+      <div class="glass-panel">
+        <span class="brand__kicker">MISSION END</span>
+        <h2>战机失联</h2>
+        <div class="result-grid">
+          <div>
+            <span>得分</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div>
+            <span>最高</span>
+            <strong id="finalBest">0</strong>
+          </div>
+          <div>
+            <span>波次</span>
+            <strong id="finalWave">1</strong>
+          </div>
+        </div>
+        <button id="restartButton" class="primary-action" type="button">再次出击</button>
+      </div>
+    </section>
+
+    <section class="hud" aria-label="战斗状态">
+      <div class="hud-card">
+        <span>分数</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+      <div class="hud-card">
+        <span>生命</span>
+        <strong id="lifeValue">3</strong>
+      </div>
+      <div class="hud-card">
+        <span>波次</span>
+        <strong id="waveValue">1</strong>
+      </div>
+      <div class="hud-card hud-card--wide">
+        <span>状态</span>
+        <strong id="statusValue">待命</strong>
+      </div>
+      <button id="pauseButton" class="icon-action" type="button" aria-label="暂停游戏" title="暂停">Ⅱ</button>
+    </section>
+
+    <div id="bossBar" class="boss-bar" aria-hidden="true">
+      <span>核心母舰</span>
+      <div><i id="bossHealth"></i></div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
